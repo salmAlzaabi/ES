@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إهداء خاص | إيناس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --gold-light: #f3e5ab;
+            --gold-dark: #8c7340;
+            --cream: #fdfaf5;
+            --dark: #3a352f;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body, html {
+            width: 100%; height: 100%;
+            background-color: var(--cream);
+            background-image: radial-gradient(circle, #ffffff 0%, #fdfaf5 100%);
+            font-family: 'Amiri', serif;
+            overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* الإطار الملكي المزدوج للجوال */
+        .page-border {
+            position: fixed; inset: 10px;
+            border: 1px solid var(--gold);
+            pointer-events: none; z-index: 1000;
+        }
+        .page-border::before {
+            content: ""; position: absolute; inset: 5px;
+            border: 2px solid var(--gold);
+            opacity: 0.4;
+        }
+
+        /* زخارف الزوايا */
+        .corner {
+            position: fixed; width: 60px; height: 60px;
+            border: 2px solid var(--gold); z-index: 1001;
+            opacity: 0.6;
+        }
+        .top-right { top: 15px; right: 15px; border-left: 0; border-bottom: 0; }
+        .top-left { top: 15px; left: 15px; border-right: 0; border-bottom: 0; }
+        .bottom-right { bottom: 15px; right: 15px; border-left: 0; border-top: 0; }
+        .bottom-left { bottom: 15px; left: 15px; border-right: 0; border-top: 0; }
+
+        /* ── المشهد 1: شريط الساتان (Gift Ribbon) ── */
+        #start-scene {
+            position: fixed; inset: 0; z-index: 500;
+            display: flex; flex-direction: column; align-items: center; background: var(--cream);
+        }
+
+        /* تصميم شريط الساتان الواقعي */
+        #main-ribbon {
+            position: absolute; top: 0; left: 50%;
+            width: 35px; height: 60vh; /* شريط عريض */
+            /* تدرج لوني يحاكي لمعان قماش الساتان */
+            background: linear-gradient(90deg, 
+                var(--gold-dark) 0%, 
+                var(--gold) 20%, 
+                var(--gold-light) 50%, 
+                var(--gold) 80%, 
+                var(--gold-dark) 100%);
+            transform: translateX(-50%);
+            cursor: pointer; 
+            z-index: 510;
+            /* تأثير ملمس القماش الناعم */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 1.8s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 1.5s ease;
+        }
+
+        /* العقدة الفخمة للسحب (Pull Knot) */
+        #main-ribbon::after {
+            content: "";
+            position: absolute; bottom: -20px; left: 50%;
+            width: 45px; height: 45px;
+            /* عقدة من اللؤلؤ الذهبي */
+            background: radial-gradient(circle at 30% 30%, var(--gold-light) 0%, var(--gold) 60%, var(--gold-dark) 100%);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            border: 2px solid var(--gold);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            z-index: 511;
+        }
+
+        /* حلقة معدنية حول العقدة */
+        #main-ribbon::before {
+            content: "";
+            position: absolute; bottom: -15px; left: 50%;
+            width: 55px; height: 55px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            opacity: 0.5;
+            z-index: 509;
+        }
+
+        .start-hint { margin-top: 70vh; text-align: center; color: var(--dark); padding: 0 20px; z-index: 501;}
+
+        /* المشهد 2: القصة */
+        #story-scene {
+            position: fixed; inset: 0; z-index: 400;
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            padding: 30px; text-align: center; background: rgba(255, 255, 255, 0.95);
+            cursor: pointer;
+        }
+        #story-text {
+            font-size: clamp(19px, 5vw, 26px);
+            color: var(--dark); line-height: 1.8;
+            max-width: 90%; min-height: 150px;
+            text-shadow: 0 1px 1px rgba(0,0,0,0.05);
+        }
+        .click-notice {
+            position: absolute; bottom: 60px; font-family: 'Cinzel'; 
+            font-size: 11px; color: var(--gold); letter-spacing: 2px;
+            opacity: 0; transition: opacity 0.5s;
+        }
+
+        /* المشهد 3: التهنئة النهائية */
+        #final-card {
+            position: fixed; inset: 0; z-index: 300;
+            display: none; align-items: center; justify-content: center;
+            background: var(--cream);
+        }
+        .card-box {
+            background: white; padding: 50px 25px; width: 88%; 
+            border: 1px solid rgba(197, 160, 89, 0.2); text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            transform: scale(0.9); opacity: 0; transition: 2s ease;
+            position: relative;
+        }
+
+        .poem-line {
+            font-size: clamp(20px, 5.5vw, 28px);
+            color: var(--gold);
+            margin-bottom: 12px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .personal-msg {
+            font-size: clamp(17px, 4.5vw, 20px);
+            color: var(--dark);
+            line-height: 1.7;
+            margin-top: 25px;
+        }
+
+        /* ── أنيميشن السقوط للأشرطة ── */
+        .ribbon-pulled { 
+            transform: translateX(-50%) translateY(100vh) !important; /* يسقط لأسفل الشاشة */
+            opacity: 0; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-border"></div>
+    <div class="corner top-right"></div>
+    <div class="corner top-left"></div>
+    <div class="corner bottom-right"></div>
+    <div class="corner bottom-left"></div>
+
+    <audio id="bg-music" loop>
+        <source src="https://files.catbox.moe/ksj07i.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="start-scene">
+        <div id="main-ribbon" onclick="beginExperience()"></div>
+        <div class="start-hint">
+            <h2 style="font-weight: 400; font-size: 22px; color: var(--gold); margin-bottom: 15px;">رسالة من قلبٍ ما نساكِ..</h2>
+            <p style="color: #888; font-style: italic; letter-spacing: 1px;">اسحبي عقدة الشريط للأسفل لتبدأ الحكاية</p>
+        </div>
+    </div>
+
+    <div id="story-scene" onclick="handleSceneClick()">
+        <p id="story-text"></p>
+        <div id="next-label" class="click-notice">كمّلي الحكاية…..</div>
+    </div>
+
+    <div id="final-card">
+        <div class="card-box" id="card-inner">
+            <h1 style="font-size: clamp(32px, 8vw, 45px); color: var(--gold); margin-bottom: 15px; font-family: 'Amiri';">يوم وُلدت أجمل صدفة بحياتي</h1>
+            <div style="width: 60px; height: 1px; background: var(--gold); margin: 0 auto 25px; opacity: 0.5;"></div>
+            
+            <div id="poem-container">
+                <span class="poem-line" id="poem-1"></span>
+                <span class="poem-line" id="poem-2"></span>
+            </div>
+
+            <div style="width: 80px; height: 1px; background: #f0ede9; margin: 25px auto;"></div>
+
+            <p id="final-personal-msg" class="personal-msg"></p>
+            
+            <div style="margin-top: 45px; color: var(--gold); font-family: 'Cinzel'; font-size: 10px; letter-spacing: 4px;">إلى الأبد… وما بعده</div>
+        </div>
+    </div>
+
+    <script>
+        const storyLines = [
+            "أول شيء بتكلم عنه.. مشاعر بقلبي أبي اقولها لكِ.",
+            "أتذكر تاريخ 17/1.. الساعة 8:19 دقيقة بالضبط.",
+            "جيتي وقلتي لي 'أنا فجرت واحد لأنه عصبني'.. يومها رديت عليك إن النظام يمشي وما أقدر أساعدك بس الصدق والله كنت مشغول وما انتبهت مين الي مرسل.",
+            "دخلت الراديو العسكري وسمعت صوتك.. ومن أول ما سمعت صوتك قلت خلني أطلع من الروم لأن مو جوي أقعد مع بنات.",
+            "بس أول ما طلعت، جاني شعور غريب.. شعور خلاني أرجع وأدخل الروم مرة ثانية.",
+            "قعدت أسوي جدول وأضحك.. وكنت عارف إنك حاطة 'ميوت' وقاعدة تضحكين، واكتشفت هذا الكلام بعد فترة.",
+            "شفتيني؟ كل ما أشوفك داخلة، أدخل أترول وأطلع بس عشان أخليك تنبسطين وأضحكك..",
+            "أعجبت فيكِ، وبأسلوبك وشخصيتك وبروحك الحلوة وطريقة كلامك وبطيبة قلبك وتفكيرك.. فيك شي مميز شدني لك من البداية.",
+            "وصار اللي صار وقلت إني أحبك في أول مرة نكون فيها لحالنا.",
+            "كنتي ما تعرفيني.. بس أنا كنت اراقب من بعيد لبعيد، لدرجة ما تتوقعينها.",
+            "بعد ما عرفتك تغيرت حياتي بشكل كامل.. كان لكِ فضل كبير إني أتحول من شخص كان بس يضحك يوم يلعب واول ما يطفي يقعد كذا حزين مكتئب بغرفته..",
+            "لإنسان ثاني يطلع ويفرفش عن نفسه وحس انه عايش لشخص.. وبس يبي يقعد طول يومه يسولف معك ويسمع صوتك.",
+            "عشقت كل شيء فيكِ.. كل تفاصيلك.. كنت أغار غيرة لدرجة 'ستوري' ما أخليكِ تحطين من حبي لكِ.",
+            "كنا نتضارب كل يوم، وبعدها على طول أراضيكِ.. وكل المشاكل كانت تصير من غيرتي عليكِ.",
+            "بعدها بدأ يخف حبك لي حبة حبة.. وصار اللي صار، بس أنا قلبي كل يوم يزيد حبه أكثر من اللي قبله.",
+            "أنتِ ممكن تقولين مستحيل بـ 3 شهور و 15 يوم صار كل هالتعلق والحب؟",
+            "لكن الرجال لو حب من قلبه بس لأسبوع، بتشوفينه يسوي نفس الي انا اسويه..",
+            "والله بصلاتي أدعي لكِ وأنسى عمري.. حتى ونحن ما نكلم بعض، أقسم بالله إني أنسى نفسي وأدعي لكِ.",
+            "لدرجة رحت الحرم وأخذت عمرة عنكِ ودعيت لكِ.. وتذكرت نفسي آخر شيء.",
+            "قالوا لي كثير تحصّل اللي أحسن منها.. لكن والله ما في أحسن منكِ، أنا خلاص طحت بحبك ومحد بيطلعني منه.",
+            "أدري بتقولين الموضوع انتهى من جهتك.. وهذا كله مو عشان أبي فرصة، بس أبي أوصل مشاعري وأعلمك إني متعلق ولازلت أحبك.",
+            "مستحيل ينقص حبي لكِ.. وصدقيني والله لأسعى إنك تكونين حلالي، وبحاول بقدر ما أقدر إنك تكونين أم عيالي.. ما أبي غيرك.",
+            "ابيكِ بالحلال، وأبيكِ بكل تفاصيلك، لأنك بالنسبة لي كاملة.. ولو كان راح يضرني.. أنا شاريكِ وقربك هو مرادي.",
+            "واليوم.. وفي هالمناسبة.."
+        ];
+
+        let currentLineIndex = 0;
+        let isTyping = false;
+
+        function beginExperience() {
+            const music = document.getElementById('bg-music');
+            music.play().catch(e => console.log("Audio play failed: ", e));
+
+            // تفعيل حركة السحب (سقوط الشريط لأسفل الشاشة)
+            document.getElementById('main-ribbon').classList.add('ribbon-pulled');
+            
+            // إخفاء التلميح
+            const hint = document.querySelector('.start-hint');
+            hint.style.transition = "opacity 0.8s";
+            hint.style.opacity = "0";
+
+            setTimeout(() => {
+                document.getElementById('start-scene').style.display = 'none';
+                document.getElementById('story-scene').style.display = 'flex';
+                startLineTyping();
+            }, 1800); // وقت أطول قليلاً لتكتمل حركة السحب
+        }
+
+        function startLineTyping() {
+            if (currentLineIndex < storyLines.length) {
+                isTyping = true;
+                document.getElementById('next-label').style.opacity = '0';
+                typeWriter(storyLines[currentLineIndex], 'story-text', () => {
+                    isTyping = false;
+                    document.getElementById('next-label').style.opacity = '1';
+                });
+            } else {
+                showFinalCelebration();
+            }
+        }
+
+        function handleSceneClick() {
+            if (!isTyping) {
+                currentLineIndex++;
+                if (currentLineIndex < storyLines.length) {
+                    startLineTyping();
+                } else {
+                    showFinalCelebration();
+                }
+            }
+        }
+
+        function typeWriter(text, elementId, callback) {
+            let i = 0;
+            const element = document.getElementById(elementId);
+            element.innerHTML = "";
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 50); 
+                } else if (callback) { callback(); }
+            }
+            type();
+        }
+
+        function showFinalCelebration() {
+            document.getElementById('story-scene').style.display = 'none';
+            document.getElementById('final-card').style.display = 'flex';
+            setTimeout(() => {
+                const box = document.getElementById('card-inner');
+                box.style.opacity = '1';
+                box.style.transform = 'scale(1)';
+                setTimeout(() => {
+                    typeWriter("يوم غالي يساوي من زماني عمر.. يوم ميلادك الغالي وعيدك سعيد", "poem-1", () => {
+                        setTimeout(() => {
+                            typeWriter("لك تغنّي جميع الأرض يا أجمل قمر.. والنجوم السّواري في فضاها البعيد", "poem-2", () => {
+                                setTimeout(() => {
+                                    const lastMsg = "كل عام وأنتِ بخير يا إيناس.. هديتك موجودة وأبشري باللي يسرك. أتمنى يكون هالعام بداية لكل خير وسعادة لقلبك.";
+                                    typeWriter(lastMsg, 'final-personal-msg');
+                                }, 800);
+                            });
+                        }, 500);
+                    });
+                }, 800);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
